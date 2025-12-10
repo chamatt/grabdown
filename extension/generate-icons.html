@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Generate GrabDown Icons</title>
+  <style>
+    body { font-family: system-ui; padding: 40px; background: #f5f5f5; }
+    .container { max-width: 600px; margin: 0 auto; }
+    h1 { color: #2563eb; }
+    canvas { border: 1px solid #ddd; margin: 10px; background: white; }
+    .icons { display: flex; flex-wrap: wrap; gap: 20px; align-items: end; }
+    button { padding: 10px 20px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; margin-top: 20px; }
+    button:hover { background: #1d4ed8; }
+    .download-links { margin-top: 20px; }
+    .download-links a { display: block; margin: 5px 0; color: #2563eb; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>GrabDown Icon Generator</h1>
+    <p>Open this file in a browser to generate PNG icons for the extension.</p>
+
+    <div class="icons">
+      <div>
+        <canvas id="icon16" width="16" height="16"></canvas>
+        <p>16x16</p>
+      </div>
+      <div>
+        <canvas id="icon32" width="32" height="32"></canvas>
+        <p>32x32</p>
+      </div>
+      <div>
+        <canvas id="icon48" width="48" height="48"></canvas>
+        <p>48x48</p>
+      </div>
+      <div>
+        <canvas id="icon128" width="128" height="128"></canvas>
+        <p>128x128</p>
+      </div>
+    </div>
+
+    <button onclick="downloadAll()">Download All Icons</button>
+
+    <div class="download-links" id="links"></div>
+  </div>
+
+  <script>
+    const sizes = [16, 32, 48, 128];
+
+    function drawIcon(ctx, size) {
+      const scale = size / 128;
+
+      // Background
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, 16 * scale);
+      ctx.fill();
+
+      // Draw "M" for Markdown
+      ctx.fillStyle = '#ffffff';
+      ctx.font = `bold ${64 * scale}px system-ui`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('M', size / 2, size / 2 + 2 * scale);
+
+      // Small down arrow
+      ctx.beginPath();
+      const arrowX = size * 0.75;
+      const arrowY = size * 0.7;
+      const arrowSize = 12 * scale;
+      ctx.moveTo(arrowX - arrowSize, arrowY - arrowSize/2);
+      ctx.lineTo(arrowX, arrowY + arrowSize/2);
+      ctx.lineTo(arrowX + arrowSize, arrowY - arrowSize/2);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 3 * scale;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.stroke();
+    }
+
+    // Draw all icons
+    sizes.forEach(size => {
+      const canvas = document.getElementById(`icon${size}`);
+      const ctx = canvas.getContext('2d');
+      drawIcon(ctx, size);
+    });
+
+    function downloadAll() {
+      const linksDiv = document.getElementById('links');
+      linksDiv.innerHTML = '<p>Right-click each link and "Save link as..." to icons/ folder:</p>';
+
+      sizes.forEach(size => {
+        const canvas = document.getElementById(`icon${size}`);
+        const link = document.createElement('a');
+        link.download = `icon${size}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.textContent = `icon${size}.png`;
+        linksDiv.appendChild(link);
+        linksDiv.appendChild(document.createElement('br'));
+      });
+    }
+  </script>
+</body>
+</html>

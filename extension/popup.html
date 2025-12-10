@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrabDown</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>GrabDown</h1>
+      <p class="subtitle">Convert page to Markdown</p>
+    </header>
+
+    <div class="controls">
+      <div class="checkbox-group">
+        <label>
+          <input type="checkbox" id="includeImages" checked>
+          Include images
+        </label>
+        <label>
+          <input type="checkbox" id="includeLinks" checked>
+          Include links
+        </label>
+        <label>
+          <input type="checkbox" id="includeTables" checked>
+          Include tables
+        </label>
+        <label>
+          <input type="checkbox" id="generateCitations">
+          Generate citations
+        </label>
+      </div>
+
+      <div class="selector-group">
+        <label for="contentSelector">CSS Selector (optional):</label>
+        <input type="text" id="contentSelector" placeholder="e.g., article, .main-content">
+      </div>
+
+      <div class="ai-group">
+        <label>
+          <input type="checkbox" id="useAI">
+          Refine with AI
+        </label>
+        <div id="aiStatus" class="ai-status"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="convertBtn" class="btn primary">
+        <span class="btn-text">Convert to Markdown</span>
+        <span class="btn-loading" style="display: none;">Converting...</span>
+      </button>
+      <button id="copyBtn" class="btn secondary" disabled>Copy to Clipboard</button>
+    </div>
+
+    <div id="preview" class="preview">
+      <div class="preview-header">
+        <span>Preview</span>
+        <span id="charCount" class="char-count"></span>
+      </div>
+      <textarea id="markdownOutput" readonly placeholder="Markdown will appear here..."></textarea>
+    </div>
+
+    <footer>
+      <a href="#" id="settingsLink">Settings</a>
+    </footer>
+  </div>
+
+  <script src="lib/html2markdown.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

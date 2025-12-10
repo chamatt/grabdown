@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrabDown Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>GrabDown Settings</h1>
+      <p class="subtitle">Configure your AI provider and preferences</p>
+    </header>
+
+    <form id="settingsForm">
+      <section class="section">
+        <h2>AI Configuration</h2>
+        <p class="section-desc">Configure the AI API for markdown refinement. Uses OpenAI-compatible chat completions format.</p>
+
+        <div class="form-group">
+          <label for="apiUrl">API URL</label>
+          <input type="url" id="apiUrl" placeholder="https://api.openai.com/v1/chat/completions">
+          <span class="help-text">The chat completions endpoint URL</span>
+        </div>
+
+        <div class="form-group">
+          <label for="apiKey">API Key</label>
+          <div class="input-with-toggle">
+            <input type="password" id="apiKey" placeholder="sk-...">
+            <button type="button" id="toggleKey" class="toggle-btn">Show</button>
+          </div>
+          <span class="help-text">Your API key (stored locally)</span>
+        </div>
+
+        <div class="form-group">
+          <label for="modelName">Model Name</label>
+          <input type="text" id="modelName" placeholder="gpt-4o-mini">
+          <span class="help-text">The model to use for refinement</span>
+        </div>
+
+        <div class="form-group">
+          <label for="maxTokens">Max Tokens</label>
+          <input type="number" id="maxTokens" value="4096" min="100" max="128000">
+          <span class="help-text">Maximum tokens in the AI response</span>
+        </div>
+
+        <button type="button" id="testConnection" class="btn secondary">Test Connection</button>
+        <div id="testResult" class="test-result"></div>
+      </section>
+
+      <section class="section">
+        <h2>AI Prompt</h2>
+        <p class="section-desc">Customize the prompt used to refine markdown content.</p>
+
+        <div class="form-group">
+          <label for="systemPrompt">System Prompt</label>
+          <textarea id="systemPrompt" rows="6" placeholder="Enter the system prompt..."></textarea>
+        </div>
+
+        <button type="button" id="resetPrompt" class="btn secondary">Reset to Default</button>
+      </section>
+
+      <section class="section">
+        <h2>Default Options</h2>
+        <p class="section-desc">Set default conversion options.</p>
+
+        <div class="checkbox-grid">
+          <label>
+            <input type="checkbox" id="defaultIncludeImages" checked>
+            Include images by default
+          </label>
+          <label>
+            <input type="checkbox" id="defaultIncludeLinks" checked>
+            Include links by default
+          </label>
+          <label>
+            <input type="checkbox" id="defaultIncludeTables" checked>
+            Include tables by default
+          </label>
+          <label>
+            <input type="checkbox" id="defaultGenerateCitations">
+            Generate citations by default
+          </label>
+          <label>
+            <input type="checkbox" id="defaultUseAI">
+            Use AI refinement by default
+          </label>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Cleanup Rules</h2>
+        <p class="section-desc">Elements to remove before conversion.</p>
+
+        <div class="form-group">
+          <label for="removeSelectors">Remove Elements (CSS selectors)</label>
+          <textarea id="removeSelectors" rows="4" placeholder="nav, footer, .sidebar, .ads, [role='navigation']"></textarea>
+          <span class="help-text">One selector per line or comma-separated</span>
+        </div>
+      </section>
+
+      <div class="actions">
+        <button type="submit" class="btn primary">Save Settings</button>
+        <button type="button" id="exportSettings" class="btn secondary">Export</button>
+        <button type="button" id="importSettings" class="btn secondary">Import</button>
+        <input type="file" id="importFile" accept=".json" style="display: none;">
+      </div>
+    </form>
+
+    <div id="toast" class="toast" style="display: none;"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>
